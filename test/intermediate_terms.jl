@@ -19,7 +19,7 @@ using Test
             @test it.ν == it.nu
             @test it.nu == ν
             @test !hasproperty(it, :foo)
-            @test_throws ErrorException it.foo
+            @test_throws (isdefined(Core, :FieldError) ? Core.FieldError : ErrorException) it.foo
         end
 
         @testset "Seniority" begin
